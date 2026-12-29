@@ -1,0 +1,22 @@
+@charset "UTF-8";
+/* Folheador da página Projects */
+.flipbook{margin:22px 0 10px;max-width:1000px}
+.flipbook>img{width:100%;max-width:480px;border:1px solid #e5e5e3}
+.fb-stage{position:relative;margin:0 auto;perspective:2400px;overflow:hidden;padding:14px 0 18px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.fb-book{position:relative;margin:0 auto;transition:transform .8s ease}
+.fb-leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .8s ease;cursor:pointer}
+.fb-leaf.turned{transform:rotateY(-180deg)}
+.fb-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;box-shadow:0 1px 10px rgba(0,0,0,.18)}
+.fb-face.back{transform:rotateY(180deg)}
+.fb-face img{width:100%;height:100%;margin:0;object-fit:contain}
+.fb-one .fb-leaf{left:0;width:100%}
+.fb-one .fb-leaf.turned{transform:rotateY(-105deg);opacity:0;pointer-events:none;transition:transform .6s ease,opacity .3s ease .2s}
+.fb-bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;font-size:13px;color:#555}
+.fb-bar button{font-family:inherit;font-size:13px;font-weight:500;color:#222;background:#fff;border:1px solid #d5d5d2;border-radius:6px;padding:6px 14px;min-height:36px;cursor:pointer}
+.fb-bar button:hover:not(:disabled){background:#f5f5f4}
+.fb-bar button:disabled{opacity:.4;cursor:default}
+.fb-bar button:focus-visible{outline:2px solid #2a6496;outline-offset:2px}
+.fb-bar span{min-width:120px;text-align:center}
+.flipbook:fullscreen{background:#ececea;max-width:none;margin:0;padding:8px;display:flex;flex-direction:column;justify-content:center;overflow:auto}
+@media(prefers-reduced-motion:reduce){.fb-book,.fb-leaf,.fb-one .fb-leaf.turned{transition:none}}
+@media print{.fb-bar{display:none}}
